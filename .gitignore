@@ -8,3 +8,7 @@ build/
 node_modules/
 *.tsbuildinfo
 .pytest_cache/
+implementations/rust/target/
+implementations/dotnet/bin/
+implementations/dotnet/obj/
+implementations/java/*.class

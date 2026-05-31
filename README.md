@@ -1,5 +1,8 @@
 # algovoi-receipt-sentinel
 
+![cross-validation](https://img.shields.io/badge/cross--validation-104%2F104-brightgreen)
+![languages](https://img.shields.io/badge/languages-8-blue)
+
 Tenant-side monitoring layer that sits on top of `algovoi-receipt-verifier` and `algovoi-webhook-verifier`. Accepts a stream of verification events and fires typed alerts when attack or abuse patterns are detected.
 
 Zero runtime dependencies. Pure stateful sliding-window logic.
@@ -57,6 +60,29 @@ rules = [
 ]
 sentinel = Sentinel(rules=rules)
 ```
+
+## Cross-validation
+
+The sentinel logic is independently validated across 8 languages against 13 shared test vectors (8 fire cases, 5 quiet cases).
+
+| Language   | Tests   | Status |
+|------------|---------|--------|
+| Python     | 36/36   | PASS   |
+| TypeScript | 35/35   | PASS   |
+| Go         | 13/13   | PASS   |
+| Rust       | 13/13   | PASS   |
+| Java       | 13/13   | PASS   |
+| PHP        | 13/13   | PASS   |
+| .NET (C#)  | 13/13   | PASS   |
+| Ruby       | 13/13   | PASS   |
+
+**104/104 total.** Run all 8 with:
+
+```bash
+bash e2e/cross_validate.sh
+```
+
+See `_attestations/2026-05-31-8-impl-cross-validation.md` for full details.
 
 ## License
 
