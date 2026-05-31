@@ -1,7 +1,10 @@
 # algovoi-receipt-sentinel
 
-![cross-validation](https://img.shields.io/badge/cross--validation-104%2F104-brightgreen)
-![languages](https://img.shields.io/badge/languages-8-blue)
+[![PyPI version](https://img.shields.io/pypi/v/algovoi-receipt-sentinel.svg)](https://pypi.org/project/algovoi-receipt-sentinel/)
+[![npm version](https://img.shields.io/npm/v/@algovoi/receipt-sentinel.svg)](https://www.npmjs.com/package/@algovoi/receipt-sentinel)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Vectors](https://img.shields.io/badge/vectors-13%2F13-brightgreen)](vectors/)
+[![Cross-validation](https://img.shields.io/badge/cross--validation-104%2F104%20%288%20langs%29-brightgreen)](_attestations/2026-05-31-8-impl-cross-validation.md)
 
 Tenant-side monitoring layer that sits on top of `algovoi-receipt-verifier` and `algovoi-webhook-verifier`. Accepts a stream of verification events and fires typed alerts when attack or abuse patterns are detected.
 
