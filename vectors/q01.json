@@ -1,0 +1,73 @@
+{
+  "id": "q01",
+  "description": "4x INVALID_SIGNATURE in 60s \u2014 below threshold of 5, no alert",
+  "rules": [
+    {
+      "alert_code": "TAMPER_DETECTED",
+      "error_codes": [
+        "INVALID_SIGNATURE",
+        "TAMPERED_SIGNATURE",
+        "INVALID_JWS_FORMAT"
+      ],
+      "threshold": 5,
+      "window_seconds": 60
+    },
+    {
+      "alert_code": "REPLAY_DETECTED",
+      "error_codes": [
+        "STALE_SIGNATURE"
+      ],
+      "threshold": 3,
+      "window_seconds": 120
+    },
+    {
+      "alert_code": "SCAN_DETECTED",
+      "error_codes": [
+        "MISSING_SIGNATURE",
+        "MISSING_ENVELOPE",
+        "MALFORMED_SIGNATURE"
+      ],
+      "threshold": 10,
+      "window_seconds": 30
+    },
+    {
+      "alert_code": "BURST_FAILURE",
+      "error_codes": [
+        "INVALID_SIGNATURE",
+        "MISSING_SIGNATURE",
+        "STALE_SIGNATURE",
+        "TAMPERED_SIGNATURE",
+        "INVALID_JWS_FORMAT",
+        "MALFORMED_SIGNATURE",
+        "MISSING_ENVELOPE",
+        "SCHEMA_INVALID",
+        "ALGORITHM_MISMATCH"
+      ],
+      "threshold": 10,
+      "window_seconds": 60
+    }
+  ],
+  "events": [
+    {
+      "source": "10.0.0.1",
+      "error_code": "INVALID_SIGNATURE",
+      "timestamp": 1000000
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "INVALID_SIGNATURE",
+      "timestamp": 1000010
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "INVALID_SIGNATURE",
+      "timestamp": 1000020
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "INVALID_SIGNATURE",
+      "timestamp": 1000030
+    }
+  ],
+  "expected_alerts": []
+}

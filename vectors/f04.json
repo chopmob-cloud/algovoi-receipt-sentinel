@@ -1,0 +1,80 @@
+{
+  "id": "f04",
+  "description": "10x mixed error codes within 60s triggers BURST_FAILURE",
+  "rules": [
+    {
+      "alert_code": "BURST_FAILURE",
+      "error_codes": [
+        "INVALID_SIGNATURE",
+        "MISSING_SIGNATURE",
+        "STALE_SIGNATURE",
+        "TAMPERED_SIGNATURE",
+        "INVALID_JWS_FORMAT",
+        "MALFORMED_SIGNATURE",
+        "MISSING_ENVELOPE",
+        "SCHEMA_INVALID",
+        "ALGORITHM_MISMATCH"
+      ],
+      "threshold": 10,
+      "window_seconds": 60
+    }
+  ],
+  "events": [
+    {
+      "source": "10.0.0.1",
+      "error_code": "INVALID_SIGNATURE",
+      "timestamp": 1000000
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "STALE_SIGNATURE",
+      "timestamp": 1000005
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "MISSING_SIGNATURE",
+      "timestamp": 1000010
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "TAMPERED_SIGNATURE",
+      "timestamp": 1000015
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "INVALID_JWS_FORMAT",
+      "timestamp": 1000020
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "MALFORMED_SIGNATURE",
+      "timestamp": 1000025
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "MISSING_ENVELOPE",
+      "timestamp": 1000030
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "SCHEMA_INVALID",
+      "timestamp": 1000035
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "ALGORITHM_MISMATCH",
+      "timestamp": 1000040
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "INVALID_SIGNATURE",
+      "timestamp": 1000045
+    }
+  ],
+  "expected_alerts": [
+    {
+      "code": "BURST_FAILURE",
+      "source": "10.0.0.1"
+    }
+  ]
+}

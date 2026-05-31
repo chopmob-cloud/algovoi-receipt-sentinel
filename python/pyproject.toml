@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "algovoi-receipt-sentinel"
+version = "0.1.0"
+description = "Tenant-side monitoring layer: detects tamper/replay/scan/burst attack patterns from receipt and webhook verification events"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+authors = [{ name = "AlgoVoi", email = "dev@algovoi.co.uk" }]
+keywords = ["sentinel", "monitoring", "abuse-detection", "receipt", "webhook", "algovoi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://docs.algovoi.co.uk/receipt-sentinel"
+Repository = "https://github.com/chopmob-cloud/algovoi-receipt-sentinel"
+"Bug Tracker" = "https://github.com/chopmob-cloud/algovoi-receipt-sentinel/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["algovoi_receipt_sentinel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

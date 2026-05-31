@@ -1,0 +1,73 @@
+{
+  "id": "f02",
+  "description": "3x STALE_SIGNATURE within 120s triggers REPLAY_DETECTED",
+  "rules": [
+    {
+      "alert_code": "TAMPER_DETECTED",
+      "error_codes": [
+        "INVALID_SIGNATURE",
+        "TAMPERED_SIGNATURE",
+        "INVALID_JWS_FORMAT"
+      ],
+      "threshold": 5,
+      "window_seconds": 60
+    },
+    {
+      "alert_code": "REPLAY_DETECTED",
+      "error_codes": [
+        "STALE_SIGNATURE"
+      ],
+      "threshold": 3,
+      "window_seconds": 120
+    },
+    {
+      "alert_code": "SCAN_DETECTED",
+      "error_codes": [
+        "MISSING_SIGNATURE",
+        "MISSING_ENVELOPE",
+        "MALFORMED_SIGNATURE"
+      ],
+      "threshold": 10,
+      "window_seconds": 30
+    },
+    {
+      "alert_code": "BURST_FAILURE",
+      "error_codes": [
+        "INVALID_SIGNATURE",
+        "MISSING_SIGNATURE",
+        "STALE_SIGNATURE",
+        "TAMPERED_SIGNATURE",
+        "INVALID_JWS_FORMAT",
+        "MALFORMED_SIGNATURE",
+        "MISSING_ENVELOPE",
+        "SCHEMA_INVALID",
+        "ALGORITHM_MISMATCH"
+      ],
+      "threshold": 10,
+      "window_seconds": 60
+    }
+  ],
+  "events": [
+    {
+      "source": "10.0.0.1",
+      "error_code": "STALE_SIGNATURE",
+      "timestamp": 1000000
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "STALE_SIGNATURE",
+      "timestamp": 1000030
+    },
+    {
+      "source": "10.0.0.1",
+      "error_code": "STALE_SIGNATURE",
+      "timestamp": 1000060
+    }
+  ],
+  "expected_alerts": [
+    {
+      "code": "REPLAY_DETECTED",
+      "source": "10.0.0.1"
+    }
+  ]
+}
