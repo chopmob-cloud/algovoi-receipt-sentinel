@@ -101,3 +101,11 @@ https://docs.algovoi.co.uk/canonicalisation-substrate
 ```
 
 The full invitation is at https://docs.algovoi.co.uk/canonicalisation-substrate#adopt-the-substrate
+
+## Related
+
+<!-- related:begin -->
+- [`algovoi-receipt-verifier`](https://github.com/chopmob-cloud/algovoi-receipt-verifier): the JWS compliance receipt verifier
+- [`algovoi-webhook-verifier`](https://github.com/chopmob-cloud/algovoi-webhook-verifier): the webhook signature verifier, v1 HMAC and v2 HKDF/HMAC
+- [`algovoi-audit-verifier`](https://github.com/chopmob-cloud/algovoi-audit-verifier): the standalone audit-bundle verifier behind verify.algovoi.co.uk
+<!-- related:end -->
